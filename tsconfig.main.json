@@ -1,0 +1,29 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "target": "ES2022",
+    "rootDir": "src",
+    "outDir": "dist",
+    "lib": ["ES2022"],
+    "jsx": "preserve",
+    "types": ["node"]
+  },
+  "include": [
+    "src/main/**/*",
+    "src/daemon/**/*",
+    "src/persistence/**/*",
+    "src/shared/**/*",
+    "src/runtime/**/*",
+    "src/orchestration/**/*",
+    "src/message-bus/**/*",
+    "src/scheduler/**/*",
+    "src/skills/**/*",
+    "src/renderer/cli-bridge.ts",
+    "src/renderer/cli-worker.ts",
+    "src/renderer/coordinator-claude.ts",
+    "src/renderer/coordinator-api.ts",
+    "src/renderer/scheduler-wiring.ts"
+  ]
+}

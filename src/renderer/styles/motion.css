@@ -1,0 +1,206 @@
+/**
+ * HermesPet-inspired motion tokens (spring-like easings + keyframes).
+ * Maps SwiftUI AnimTok.snappy / smooth / breathe to CSS.
+ */
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ui-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ui-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ui-slide-down-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-slide-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes ui-pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ui-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes ui-task-exit {
+  to {
+    opacity: 0;
+    transform: translateX(-12px) scale(0.98);
+    max-height: 0;
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-width: 0;
+  }
+}
+
+@keyframes ui-live-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--live-color, oklch(0.72 0 0)) 35%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+:root {
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --duration-snappy: 220ms;
+  --duration-smooth: 380ms;
+  --asf-glass-bg: color-mix(in oklch, var(--card) 78%, transparent);
+  --asf-glass-border: color-mix(in oklch, var(--border) 85%, transparent);
+  --asf-glass-highlight: color-mix(in oklch, white 35%, transparent);
+}
+
+@layer utilities {
+  .asf-glass {
+    background: var(--asf-glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--asf-glass-border);
+    box-shadow:
+      0 1px 0 var(--asf-glass-highlight) inset,
+      0 8px 24px color-mix(in oklch, black 20%, transparent);
+  }
+
+  /* No backdrop-filter — for always-visible chrome (lower GPU cost). */
+  .asf-glass-lite {
+    background: color-mix(in oklch, var(--card) 94%, transparent);
+    border: 1px solid var(--asf-glass-border);
+    box-shadow:
+      0 1px 0 var(--asf-glass-highlight) inset,
+      0 8px 24px color-mix(in oklch, var(--foreground) 6%, transparent);
+  }
+
+  .asf-hover-lift {
+    transition:
+      transform var(--duration-snappy) var(--ease-snappy),
+      box-shadow var(--duration-snappy) var(--ease-snappy),
+      border-color var(--duration-snappy) var(--ease-snappy);
+  }
+
+  .asf-hover-lift:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 1px 0 var(--asf-glass-highlight) inset,
+      0 12px 28px color-mix(in oklch, black 22%, transparent);
+  }
+
+  .asf-animate-in {
+    animation: ui-slide-up-in var(--duration-smooth) var(--ease-smooth) both;
+  }
+
+  .asf-animate-fade-in {
+    animation: ui-fade-in var(--duration-snappy) var(--ease-snappy) both;
+  }
+
+  .asf-stagger-1 {
+    animation-delay: 40ms;
+  }
+  .asf-stagger-2 {
+    animation-delay: 80ms;
+  }
+  .asf-stagger-3 {
+    animation-delay: 120ms;
+  }
+  .asf-stagger-4 {
+    animation-delay: 160ms;
+  }
+
+  .asf-live-pulse {
+    animation: ui-live-ring 2s var(--ease-smooth) infinite;
+  }
+
+  .asf-task-exit {
+    animation: ui-task-exit 280ms var(--ease-snappy) forwards;
+    overflow: hidden;
+  }
+
+  .asf-progress-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklch, var(--progress-color, oklch(0.72 0 0)) 28%, transparent) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: ui-shimmer 1.8s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

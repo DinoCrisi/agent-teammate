@@ -1,0 +1,33 @@
+# Dependencies & build output
+node_modules
+dist
+dist-electron
+release
+coverage
+.vite
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE / local agent harness (not shared project config)
+.claude
+
+# Local reference clones & vendored snapshots (large, not part of the app)
+.tmp/
+_ref/
+
+# Test & QA artifacts
+test-results/
+playwright-report/
+blob-report/
+
+# Stray CJS emit beside .ts breaks Vite ESM resolution (e.g. shared/types.js)
+src/**/*.js

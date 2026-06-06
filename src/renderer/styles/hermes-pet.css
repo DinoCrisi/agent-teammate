@@ -1,0 +1,423 @@
+/**
+ * HermesPet design tokens + utilities (island + studio glass surfaces).
+ */
+
+:root {
+  --hermes-lavender: oklch(0.88 0.06 295);
+  --hermes-lavender-strong: oklch(0.78 0.1 295);
+  --hermes-peach: oklch(0.96 0.04 55);
+  --hermes-island-dark: oklch(0.22 0.01 285);
+  --hermes-glass: oklch(1 0.01 90 / 0.72);
+  --hermes-glass-solid: oklch(0.99 0.012 90 / 0.94);
+  --hermes-glass-border: oklch(1 0 0 / 0.55);
+}
+
+/* Windows: stronger opacity when backdrop-filter is weak */
+html.asf-platform-win32 {
+  --hermes-glass: oklch(0.99 0.012 90 / 0.92);
+  --hermes-glass-solid: oklch(0.995 0.01 90 / 0.98);
+}
+
+.hermes-island-pill-dark {
+  background: color-mix(in oklch, var(--hermes-island-dark) 92%, transparent);
+  color: oklch(0.98 0 0);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  box-shadow:
+    0 8px 32px oklch(0 0 0 / 0.35),
+    0 1px 0 oklch(1 0 0 / 0.06) inset;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hermes-pet-window {
+  background: var(--hermes-glass);
+  backdrop-filter: blur(28px) saturate(1.2);
+  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  border: 1px solid var(--hermes-glass-border);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 1px 0 oklch(1 0 0 / 0.65) inset,
+    0 24px 64px oklch(0.35 0.02 75 / 0.18),
+    0 4px 16px oklch(0.35 0.02 75 / 0.08);
+}
+
+.hermes-pet-panel {
+  background: var(--hermes-glass-solid);
+  backdrop-filter: blur(20px) saturate(1.1);
+  -webkit-backdrop-filter: blur(20px) saturate(1.1);
+  border: 1px solid var(--hermes-glass-border);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 0 oklch(1 0 0 / 0.5) inset,
+    0 12px 40px oklch(0.35 0.02 75 / 0.1);
+}
+
+.hermes-pet-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 7rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: oklch(0.45 0.02 75);
+  background: oklch(1 0 0 / 0.35);
+  border: 1px solid oklch(0.88 0.02 85 / 0.6);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hermes-pet-tab-active {
+  background: var(--hermes-lavender);
+  color: oklch(0.32 0.04 295);
+  border-color: color-mix(in oklch, var(--hermes-lavender-strong) 40%, transparent);
+}
+
+.hermes-pet-hero-glow {
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--hermes-lavender) 0%,
+    oklch(0.95 0.03 295 / 0.4) 55%,
+    transparent 72%
+  );
+}
+
+.hermes-pet-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  border-radius: 0.875rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: oklch(0.35 0.02 75);
+  background: oklch(1 0 0 / 0.45);
+  border: 1px solid oklch(0.9 0.02 88 / 0.8);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.hermes-pet-action:hover {
+  background: oklch(1 0 0 / 0.72);
+  transform: translateY(-1px);
+}
+
+.hermes-pet-footer {
+  background: linear-gradient(
+    180deg,
+    oklch(0.98 0.02 88 / 0.5) 0%,
+    var(--hermes-peach) 100%
+  );
+  border-top: 1px solid oklch(0.9 0.02 85 / 0.5);
+}
+
+.hermes-pet-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.35rem 0.35rem 0.5rem;
+  border-radius: 9999px;
+  background: oklch(1 0 0 / 0.82);
+  border: 1px solid oklch(0.88 0.02 85 / 0.9);
+  box-shadow: 0 2px 8px oklch(0.35 0.02 75 / 0.06);
+}
+
+.hermes-pet-send {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: oklch(0.55 0.18 255);
+  color: white;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+
+.hermes-pet-send:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.hermes-pet-toolbar-btn {
+  display: grid;
+  height: 1.75rem;
+  width: 1.75rem;
+  place-items: center;
+  border-radius: 0.5rem;
+  color: oklch(0.52 0.02 75);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.hermes-pet-toolbar-btn:hover {
+  background: oklch(0 0 0 / 0.05);
+  color: oklch(0.28 0.02 75);
+}
+
+.hermes-pet-toolbar-btn-active {
+  background: var(--hermes-lavender);
+  color: oklch(0.28 0.02 75);
+}
+
+html.asf-island-shell {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html.asf-island-shell,
+html.asf-island-shell body {
+  background: transparent !important;
+  overflow: hidden;
+}
+
+html.asf-island-shell #root {
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  min-height: 0;
+  width: 100%;
+}
+
+html.asf-chat-shell,
+html.asf-chat-shell body {
+  background: transparent !important;
+  overflow: hidden;
+  height: 100%;
+}
+
+html.asf-chat-shell #root {
+  height: 100%;
+  min-height: 0;
+  background: transparent;
+}
+
+.hermes-chat-root {
+  height: 100%;
+  min-height: 0;
+}
+
+.hermes-island-root {
+  width: max-content;
+  max-width: calc(100vw - 8px);
+}
+
+.hermes-island-drag {
+  -webkit-app-region: drag;
+}
+
+.hermes-island-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* —— PetHeaderStrip working glow (PetHeaderStrip.swift) —— */
+.hermes-pet-header-strip-working {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--hermes-lavender-strong) 28%, transparent) 0%,
+    color-mix(in oklch, var(--hermes-lavender) 8%, transparent) 100%
+  );
+}
+
+.hermes-pet-header-strip-tool {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--hermes-lavender-strong) 22%, transparent) 0%,
+    transparent 100%
+  );
+}
+
+.hermes-pet-sprite-glow {
+  box-shadow: 0 0 12px color-mix(in oklch, var(--hermes-lavender-strong) 45%, transparent);
+  animation: ui-breathe 2s ease-in-out infinite;
+}
+
+.hermes-island-tool-mode {
+  box-shadow:
+    0 8px 32px oklch(0 0 0 / 0.4),
+    0 0 0 1px oklch(1 0 0 / 0.06) inset,
+    0 0 20px color-mix(in oklch, var(--hermes-lavender-strong) 25%, transparent);
+}
+
+.hermes-island-done-flash {
+  animation: ui-scale-in 0.3s var(--ease-snappy, ease-out) both;
+}
+
+/* —— Tool progress bar (DynamicIslandController.toolProgressBar) —— */
+.hermes-tool-progress-track {
+  background: color-mix(in oklch, var(--hermes-lavender-strong) 18%, transparent);
+}
+
+.hermes-tool-progress-fill {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--hermes-lavender-strong) 55%, transparent),
+    var(--hermes-lavender-strong)
+  );
+  transition: width 120ms linear;
+}
+
+/* —— Marquee for long tool filenames —— */
+.hermes-marquee-host {
+  vertical-align: bottom;
+}
+
+.hermes-marquee-scroll {
+  animation: hermes-marquee 8s linear infinite;
+  padding-right: 1.5rem;
+}
+
+@keyframes hermes-marquee {
+  0%,
+  15% {
+    transform: translateX(0);
+  }
+  85%,
+  100% {
+    transform: translateX(calc(-100% + 160px));
+  }
+}
+
+html.asf-quick-ask-shell,
+html.asf-quick-ask-shell body {
+  background: transparent !important;
+  overflow: hidden;
+  height: 100%;
+}
+
+html.asf-quick-ask-shell #root {
+  height: 100%;
+  min-height: 0;
+  background: transparent;
+}
+
+/* Studio immersive surfaces (assistant / workspace / settings) */
+.hermes-studio-shell {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, oklch(0.92 0.04 295 / 0.35), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, oklch(0.94 0.05 48 / 0.25), transparent 50%),
+    var(--asf-page-gradient);
+}
+
+.hermes-studio-rail {
+  background: color-mix(in oklch, var(--hermes-glass-solid) 88%, oklch(0.96 0.03 295 / 0.4));
+}
+
+.hermes-studio-card {
+  border-radius: 1.25rem;
+  background: var(--hermes-glass);
+  backdrop-filter: blur(24px) saturate(1.12);
+  -webkit-backdrop-filter: blur(24px) saturate(1.12);
+  border: 1px solid var(--hermes-glass-border);
+  box-shadow:
+    0 1px 0 oklch(1 0 0 / 0.55) inset,
+    0 18px 48px oklch(0.35 0.02 75 / 0.1);
+}
+
+.hermes-split-handle {
+  transition: background-color 0.15s ease;
+}
+
+.hermes-pin-float {
+  box-shadow: 0 14px 36px oklch(0.35 0.02 75 / 0.18);
+}
+
+html.asf-pin-shell,
+html.asf-pin-shell body,
+html.asf-pin-shell #root {
+  background: transparent !important;
+  overflow: hidden;
+  height: 100%;
+}
+
+html.asf-surface-studio {
+  --background: oklch(0.975 0.02 90);
+  --card: oklch(0.995 0.012 92);
+}
+
+.hermes-studio-assistant-root {
+  height: 100%;
+  min-height: 0;
+}
+
+/* Island permission / question cards (PermissionWindowController) */
+.hermes-island-card-dock {
+  width: 100%;
+  max-width: 360px;
+  margin-top: -1px;
+}
+
+.hermes-island-card {
+  background: var(--hermes-glass-solid);
+  backdrop-filter: blur(24px) saturate(1.15);
+  -webkit-backdrop-filter: blur(24px) saturate(1.15);
+  border: 1px solid var(--hermes-glass-border);
+  border-top: none;
+  border-radius: 0 0 1.25rem 1.25rem;
+  padding: 0.75rem 0.85rem 0.9rem;
+  box-shadow: 0 16px 40px oklch(0 0 0 / 0.22);
+}
+
+.hermes-permission-btn {
+  width: 100%;
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
+}
+
+.hermes-permission-btn:hover {
+  opacity: 0.92;
+}
+
+.hermes-permission-btn-allow {
+  background: oklch(0.55 0.14 145);
+  color: white;
+}
+
+.hermes-permission-btn-always {
+  background: oklch(0.72 0.14 55);
+  color: oklch(0.22 0.03 55);
+}
+
+.hermes-permission-btn-deny {
+  background: oklch(0.58 0.16 25);
+  color: white;
+}
+
+.hermes-response-summary-card {
+  border-top: 2px solid oklch(0.72 0.12 155 / 0.35);
+}
+
+.hermes-shutter-flash::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: white;
+  opacity: 0.85;
+  pointer-events: none;
+  animation: hermes-shutter 0.28s ease-out forwards;
+  z-index: 9999;
+}
+
+@keyframes hermes-shutter {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.hermes-island-transient-label {
+  align-self: center;
+  margin-top: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: oklch(0.2 0.02 280 / 0.82);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  animation: hermes-fade-in 0.2s ease-out;
+}
